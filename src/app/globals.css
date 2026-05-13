@@ -1,26 +1,233 @@
 @import "tailwindcss";
 
+/* ─── Klartext Design Tokens ─── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light mode */
+  --bg-base: #F4F2EC;
+  --bg-surface: #FFFFFF;
+  --bg-raised: #FFFFFF;
+  --bg-sunken: #EDEAE2;
+  --overlay: rgba(15, 20, 30, 0.40);
+
+  --primary: #0A0B0E;
+  --primary-hover: #1A1D24;
+  --primary-deep: #000000;
+  --primary-subtle: #EDEAE2;
+  --on-primary: #D4FF66;
+
+  --secondary: #4B5563;
+  --accent: #D4FF66;
+  --accent-deep: #A8D43A;
+
+  --text: #0A0B0E;
+  --text-2: #4B5563;
+  --text-3: #9CA3AF;
+
+  --border: rgba(10, 11, 14, 0.08);
+  --border-strong: rgba(10, 11, 14, 0.18);
+
+  --success: #059669;
+  --success-bg: rgba(5, 150, 105, 0.10);
+  --warning: #D97706;
+  --warning-bg: rgba(217, 119, 6, 0.10);
+  --error: #DC2626;
+  --error-bg: rgba(220, 38, 38, 0.10);
+  --neutral: #6B7280;
+
+  --shadow-sm: 0 2px 6px rgba(15, 20, 30, 0.04);
+  --shadow-md: 0 6px 16px rgba(15, 20, 30, 0.06);
+  --shadow-lg: 0 12px 32px rgba(15, 20, 30, 0.08);
+  --shadow-xl: 0 24px 64px rgba(15, 20, 30, 0.12);
+  --shadow-focus: 0 0 0 3px rgba(10, 11, 14, 0.20);
+  --chart-grid: rgba(15, 20, 30, 0.05);
+
+  /* Charts */
+  --chart-1: #2A6B7C;
+  --chart-2: #00B4A0;
+  --chart-3: #F59E0B;
+  --chart-4: #8B5CF6;
+  --chart-5: #EC4899;
+  --chart-6: #6EE7B7;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Motion */
+  --dur-instant: 0ms;
+  --dur-fast: 120ms;
+  --dur-normal: 220ms;
+  --dur-slow: 380ms;
+  --dur-deliberate: 600ms;
+  --ease-standard: cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --ease-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1.0);
+  --ease-accelerate: cubic-bezier(0.4, 0.0, 1.0, 1.0);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1.0);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg-base: #0A0B0E;
+  --bg-surface: #14161B;
+  --bg-raised: #1A1D24;
+  --bg-sunken: #070809;
+  --overlay: rgba(0, 0, 0, 0.70);
+
+  --primary: #D4FF66;
+  --primary-hover: #E0FF80;
+  --primary-deep: #A8D43A;
+  --primary-subtle: #1B2210;
+  --on-primary: #0A0B0E;
+
+  --secondary: #8B95A5;
+  --accent: #7FDDC8;
+
+  --text: #F2F3F5;
+  --text-2: #9CA3B0;
+  --text-3: #5C6470;
+
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+
+  --success: #86EFAC;
+  --success-bg: rgba(134, 239, 172, 0.12);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --error: #F87171;
+  --error-bg: rgba(248, 113, 113, 0.12);
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: 0 32px 64px rgba(0, 0, 0, 0.6);
+  --shadow-focus: 0 0 0 3px rgba(212, 255, 102, 0.30);
+  --chart-grid: rgba(255, 255, 255, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: var(--text);
+  font-family: var(--font-onest), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  transition: background var(--dur-slow) var(--ease-standard),
+              color var(--dur-slow) var(--ease-standard);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ─── Animations ─── */
+@keyframes kt-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kt-rise {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes kt-slide-up {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kt-scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes kt-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kt-pulse-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes kt-draw-check {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes kt-score-fill {
+  from { stroke-dashoffset: var(--score-target); }
+  to   { stroke-dashoffset: 0; }
+}
+
+.animate-fade { animation: kt-fade var(--dur-normal) var(--ease-decelerate) both; }
+.animate-slide-up { animation: kt-slide-up var(--dur-slow) var(--ease-decelerate) both; }
+.animate-scale-in { animation: kt-scale-in var(--dur-normal) var(--ease-spring) both; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ─── Utilities ─── */
+.text-primary { color: var(--text); }
+.text-secondary { color: var(--text-2); }
+.text-tertiary { color: var(--text-3); }
+.bg-surface { background: var(--bg-surface); }
+.bg-raised { background: var(--bg-raised); }
+.border-default { border-color: var(--border); }
+
+/* number formatting */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* press state */
+.pressable {
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-standard);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pressable:active { transform: scale(0.97); }
+
+/* ─── Mobile shell ─── */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+@media (min-width: 500px) {
+  .app-shell {
+    min-height: 100dvh;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  body {
+    background: var(--bg-sunken);
+  }
 }
